@@ -10,6 +10,7 @@ async function crawlHandler(req, res) {
 
         return res.json({
             success: true,
+            message: 'Success crawling website',
             ...result
         });
 
@@ -17,7 +18,8 @@ async function crawlHandler(req, res) {
         logger.error(error);
 
         return res.status(400).json({
-            error: error.message
+            success: false,
+            message: 'Failed to crawl website'
         });
     }
 }
